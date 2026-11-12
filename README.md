@@ -297,27 +297,39 @@ Disable detailed logging.
 | **`location`** | <code>{ allowed: boolean; }</code>                                         |
 
 
+#### ESPDevice
+
+| Prop                    | Type                                                                          | Description                          |
+| ----------------------- | ----------------------------------------------------------------------------- | ------------------------------------ |
+| **`name`**              | <code>string</code>                                                           | Your devices must have a unique name |
+| **`advertisementData`** | <code><a href="#espdeviceadvertisingdata">ESPDeviceAdvertisingData</a></code> |                                      |
+
+
+#### ESPDeviceAdvertisingData
+
+| Prop                   | Type                  | Description                                                                                                                          |
+| ---------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| **`localName`**        | <code>string</code>   | The advertised local name of the device                                                                                              |
+| **`isConnectable`**    | <code>number</code>   | 1 if the device is connectable, 0 if not. Android 8.0+ only.                                                                         |
+| **`manufacturerData`** | <code>string</code>   | Manufacturer specific data as a lowercase hex string. The first 2 bytes are the company ID (little-endian), followed by the payload. |
+| **`serviceUUIDs`**     | <code>string[]</code> | Advertised service UUIDs, uppercase                                                                                                  |
+
+
+#### ESPNetwork
+
+| Prop       | Type                                                                                      |
+| ---------- | ----------------------------------------------------------------------------------------- |
+| **`ssid`** | <code>string</code>                                                                       |
+| **`rssi`** | <code>number</code>                                                                       |
+| **`auth`** | <code>'open' \| 'wep' \| 'wpapsk' \| 'wpawpa2psk' \| 'wpa2enterprise' \| 'unknown'</code> |
+
+
 ### Type Aliases
 
 
 #### PermissionState
 
 <code>'prompt' | 'prompt-with-rationale' | 'granted' | 'denied'</code>
-
-
-#### ESPDevice
-
-<code>{ name: string // Your devices must have a unique name advertisementData?: <a href="#espdeviceadvertisingdata">ESPDeviceAdvertisingData</a> }</code>
-
-
-#### ESPDeviceAdvertisingData
-
-<code>{ localName?: string isConnectable?: number manufacturerData?: any serviceUUIDs?: string[] }</code>
-
-
-#### ESPNetwork
-
-<code>{ ssid: string rssi: number auth: 'open' | 'wep' | 'wpapsk' | 'wpawpa2psk' | 'wpa2enterprise' | 'unknown' }</code>
 
 
 ### Enums

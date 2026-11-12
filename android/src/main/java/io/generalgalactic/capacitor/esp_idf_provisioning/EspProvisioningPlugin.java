@@ -230,6 +230,7 @@ public class EspProvisioningPlugin extends Plugin implements EspProvisioningEven
                     JSObject deviceJson = new JSObject();
                     deviceJson.put("id", device.getName());
                     deviceJson.put("name", device.getName());
+                    deviceJson.put("advertisementData", device.getAdvertisementData());
                     devicesOutput.put(deviceJson);
                 }
 

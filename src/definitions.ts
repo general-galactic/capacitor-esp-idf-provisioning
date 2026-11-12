@@ -11,19 +11,24 @@ export enum ESPSecurity {
   secure = 'secure'
 }
 
-export type ESPDeviceAdvertisingData = {
+export interface ESPDeviceAdvertisingData {
+  /** The advertised local name of the device */
   localName?: string
+  /** 1 if the device is connectable, 0 if not. Android 8.0+ only. */
   isConnectable?: number
-  manufacturerData?: any
+  /** Manufacturer specific data as a lowercase hex string. The first 2 bytes are the company ID (little-endian), followed by the payload. */
+  manufacturerData?: string
+  /** Advertised service UUIDs, uppercase */
   serviceUUIDs?: string[]
 }
 
-export type ESPDevice = {
-  name: string // Your devices must have a unique name
+export interface ESPDevice {
+  /** Your devices must have a unique name */
+  name: string
   advertisementData?: ESPDeviceAdvertisingData
 }
 
-export type ESPNetwork = {
+export interface ESPNetwork {
   ssid: string
   rssi: number
   auth: 'open' | 'wep' | 'wpapsk' | 'wpawpa2psk' | 'wpa2enterprise' | 'unknown'

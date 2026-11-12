@@ -228,12 +228,7 @@ public class EspProvisioningPlugin: CAPPlugin {
     func advertisementDataToJS(_ advertisementData: [String:Any]) -> [String:Any] {
         var output: [String:Any] = [:]
 
-        output["kCBAdvDataLocalName"] = advertisementData["kCBAdvDataLocalName"]
-        output["kCBAdvDataIsConnectable"] = advertisementData["kCBAdvDataIsConnectable"]
-        output["kCBAdvDataRxSecondaryPHY"] = advertisementData["kCBAdvDataRxSecondaryPHY"]
-        output["kCBAdvDataRxPrimaryPHY"] = advertisementData["kCBAdvDataRxPrimaryPHY"]
-        output["kCBAdvDataManufacturerData"] = advertisementData["kCBAdvDataManufacturerData"]
-
+        var serviceUUIDs: [String]?
         if let kCBAdvDataServiceUUIDs = advertisementData["kCBAdvDataServiceUUIDs"] as? NSArray {
             var convertedServiceUUIDs: [String] = []
             for uuid in kCBAdvDataServiceUUIDs {
@@ -241,10 +236,34 @@ public class EspProvisioningPlugin: CAPPlugin {
                     convertedServiceUUIDs.append(uuid.uuidString)
                 }
             }
-            output["kCBAdvDataServiceUUIDs"] = convertedServiceUUIDs
+            serviceUUIDs = convertedServiceUUIDs
         }
 
+        // Hex string: 2-byte little-endian company ID followed by the payload
+        var manufacturerData: String?
+        if let data = advertisementData["kCBAdvDataManufacturerData"] as? Data {
+            manufacturerData = self.dataToHex(data)
+        }
+
+        // Documented keys (see ESPDeviceAdvertisingData in src/definitions.ts)
+        output["localName"] = advertisementData["kCBAdvDataLocalName"] as? String
+        output["isConnectable"] = (advertisementData["kCBAdvDataIsConnectable"] as? NSNumber)?.intValue
+        output["manufacturerData"] = manufacturerData
+        output["serviceUUIDs"] = serviceUUIDs
+
+        // Deprecated: raw CoreBluetooth keys, kept for backwards compatibility
+        output["kCBAdvDataLocalName"] = advertisementData["kCBAdvDataLocalName"]
+        output["kCBAdvDataIsConnectable"] = advertisementData["kCBAdvDataIsConnectable"]
+        output["kCBAdvDataRxSecondaryPHY"] = advertisementData["kCBAdvDataRxSecondaryPHY"]
+        output["kCBAdvDataRxPrimaryPHY"] = advertisementData["kCBAdvDataRxPrimaryPHY"]
+        output["kCBAdvDataManufacturerData"] = manufacturerData
+        output["kCBAdvDataServiceUUIDs"] = serviceUUIDs
+
         return output
+    }
+
+    func dataToHex(_ data: Data) -> String {
+        return data.map { String(format: "%02x", $0) }.joined()
     }
 
     func stringToEspTransport( _ transport: String? ) -> ESPTransport? {
